@@ -1,12 +1,13 @@
 :root {
-  color-scheme: dark;
-  --ink: #f7f2e8;
-  --muted: #b7b0a3;
-  --line: rgba(247, 242, 232, 0.16);
-  --panel: rgba(16, 17, 19, 0.68);
-  --accent: #e6ff57;
-  --accent-2: #ff5f2e;
-  --bg: #0b0b0c;
+  color-scheme: light;
+  --ink: #1e1720;
+  --muted: #766a72;
+  --line: rgba(227, 58, 137, 0.18);
+  --panel: rgba(255, 255, 255, 0.78);
+  --accent: #ff4fa3;
+  --accent-2: #ff8fc6;
+  --accent-deep: #d71975;
+  --bg: #fff9fc;
 }
 
 * {
@@ -23,9 +24,8 @@ body {
   font-family: Inter, Arial, sans-serif;
   color: var(--ink);
   background:
-    linear-gradient(115deg, rgba(230, 255, 87, 0.13), transparent 24%),
-    linear-gradient(300deg, rgba(255, 95, 46, 0.12), transparent 28%),
-    linear-gradient(135deg, #0b0b0c 0%, #151515 48%, #090909 100%);
+    linear-gradient(180deg, rgba(255, 79, 163, 0.16), transparent 34%),
+    linear-gradient(135deg, #fff4fa 0%, #fffdf8 48%, #f8fbff 100%);
   overflow-x: hidden;
 }
 
@@ -35,17 +35,45 @@ body::before {
   pointer-events: none;
   content: "";
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(215, 25, 117, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(215, 25, 117, 0.055) 1px, transparent 1px);
   background-size: 52px 52px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.68), transparent 85%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.42), transparent 88%);
+}
+
+body::after {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 0;
+  height: 178px;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(44px 86px at 9% 20px, var(--accent) 0 68%, transparent 70%),
+    radial-gradient(70px 132px at 22% 12px, var(--accent-2) 0 66%, transparent 68%),
+    radial-gradient(36px 76px at 38% 18px, var(--accent) 0 67%, transparent 69%),
+    radial-gradient(58px 116px at 56% 8px, #ff6bb3 0 68%, transparent 70%),
+    radial-gradient(40px 92px at 72% 20px, var(--accent) 0 66%, transparent 68%),
+    radial-gradient(72px 138px at 89% 6px, var(--accent-2) 0 67%, transparent 69%),
+    linear-gradient(180deg, #ff4fa3 0 58px, transparent 59px);
+  filter: drop-shadow(0 16px 30px rgba(215, 25, 117, 0.16));
+}
+
+body.legal-page::after {
+  height: 18px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  filter: none;
 }
 
 .site-shell {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 56px 24px 86px;
+  padding: 86px 24px 86px;
 }
 
 .brand-stage {
@@ -70,17 +98,17 @@ body::before {
   align-items: center;
   justify-items: center;
   gap: 2px;
-  border: 2px solid var(--ink);
+  border: 2px solid #ffffff;
   border-radius: 10px;
   background:
-    linear-gradient(135deg, rgba(230, 255, 87, 0.96), rgba(255, 95, 46, 0.92)),
+    linear-gradient(135deg, var(--accent-2), var(--accent-deep)),
     var(--accent);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 14px 34px rgba(215, 25, 117, 0.24);
   transform: rotate(-3deg);
 }
 
 .logo-mark span {
-  color: #0b0b0c;
+  color: #ffffff;
   font-size: clamp(20px, 2.6vw, 28px);
   font-weight: 900;
   line-height: 1;
@@ -112,6 +140,7 @@ h1 {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background: var(--panel);
+  box-shadow: 0 24px 70px rgba(215, 25, 117, 0.09);
   backdrop-filter: blur(18px);
 }
 
@@ -155,7 +184,7 @@ h1 {
   justify-content: center;
   gap: 12px;
   padding: 20px 24px;
-  background: linear-gradient(to top, rgba(11, 11, 12, 0.94), rgba(11, 11, 12, 0));
+  background: linear-gradient(to top, rgba(255, 249, 252, 0.96), rgba(255, 249, 252, 0));
 }
 
 .quick-links a {
@@ -169,15 +198,20 @@ h1 {
 
 .quick-links a:hover,
 .quick-links a:focus-visible {
-  color: var(--ink);
+  color: var(--accent-deep);
 }
 
 .legal-page {
+  background:
+    linear-gradient(180deg, rgba(255, 79, 163, 0.12), transparent 260px),
+    linear-gradient(135deg, #fff7fb 0%, #ffffff 50%, #f8fbff 100%);
   min-height: 100vh;
   padding: 54px 20px 72px;
 }
 
 .legal-content {
+  position: relative;
+  z-index: 1;
   width: min(820px, 100%);
   margin: 0 auto;
 }
@@ -257,7 +291,7 @@ h1 {
 @media (max-width: 760px) {
   .site-shell {
     align-items: start;
-    padding-top: 38px;
+    padding-top: 96px;
   }
 
   .brand-lockup {
